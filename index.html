@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Under My Tree</title>
+    <meta name="description" content="Plant a tree. Friends leave anonymous gifts under it. Everything opens Christmas morning." />
+    <meta name="theme-color" content="#0c1f2a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Under My Tree" />
+    <meta property="og:title" content="Under My Tree" />
+    <meta property="og:description" content="Plant a tree. Friends leave anonymous gifts under it. Everything opens Christmas morning." />
+    <meta property="og:url" content="__ORIGIN__/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Under My Tree" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l7 10h-4l6 8h-5l5 7H7l5-7H7l6-8H9z' fill='%23ffd28a'/%3E%3C/svg%3E" />
+    <style>
+      html,body{background:#0c1f2a}
+      /* not a loading screen: just the night itself until the clearing can draw, then it dissolves away */
+      #loader{position:fixed;inset:0;z-index:50;pointer-events:none;background:#0a1820;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
+      #loader.out{opacity:0}
+      #loader i{position:absolute;left:0;bottom:0;height:2px;width:0;background:#ffd28a;box-shadow:0 0 10px rgba(255,210,138,.8);transition:width 1.2s ease,opacity .4s ease}
+      #loader.out i{opacity:0}
+    </style>
+  </head>
+  <body>
+
+    <div id="loader" aria-hidden="true"><i id="ld-fill"></i></div>
+    <script>
+      (function () {
+        var el = document.getElementById('loader'), fill = document.getElementById('ld-fill');
+        requestAnimationFrame(function () { fill.style.width = '70%'; });
+        window.__umtLoader = {
+          set: function () {},
+          done: function () {
+            fill.style.width = '100%';
+            el.classList.add('out');
+            setTimeout(function () { el.remove(); }, 1700);
+          },
+        };
+      })();
+    </script>
+    <div id="root"></div>
+    <noscript>Under My Tree needs JavaScript to grow.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

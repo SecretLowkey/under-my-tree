@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+# local test database, never the live one
+data/
+# secrets for local runs
+.dev.vars
+.env
+.env.*

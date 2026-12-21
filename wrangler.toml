@@ -1,0 +1,16 @@
+# Under My Tree on Cloudflare Pages: https://undermytree.pages.dev
+#   npm run deploy
+# The API lives in worker/index.ts, bundled into dist/_worker.js (Pages "advanced mode"):
+# it answers /api/*, injects link-preview tags on / and /t/*, and hands everything else to the static files.
+name = "undermytree"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "under-my-tree"
+database_id = "6d9f22a8-9bc5-4436-ad04-43167a9c0a7f"
+
+# public: Google shows this id in every sign-in link. The matching secret is set with `wrangler pages secret put`.
+[vars]
+GOOGLE_CLIENT_ID = "637592790062-npf9mtofvgti8mc33vtkq22du6fhlkk2.apps.googleusercontent.com"

@@ -1,0 +1,42 @@
+{
+  "name": "under-my-tree",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch server/index.ts\" \"vite\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server/index.ts --prod",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && npm run build:worker && wrangler pages deploy --project-name undermytree --branch main --commit-dirty=true",
+    "db:schema": "wrangler d1 execute under-my-tree --remote --file=worker/schema.sql",
+    "build:worker": "esbuild worker/index.ts --bundle --format=esm --platform=neutral --target=es2022 --outfile=dist/_worker.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/quicksand": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.41.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  },
+  "private": true
+}
